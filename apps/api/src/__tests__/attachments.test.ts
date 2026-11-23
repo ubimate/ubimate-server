@@ -246,7 +246,8 @@ describe('attachments router (local mode)', () => {
       expect((await presign(bodyOf(id, wrappedKey, cap + lib.BLOB_OVERHEAD_BYTES, { kind: 'image' }))).status).toBe(200);
       const over = await presign(bodyOf(newId(), wrappedKey, cap + lib.BLOB_OVERHEAD_BYTES + 1, { kind: 'image' }));
       expect(over.status).toBe(400);
-      expect(((await over.json()) as { error: string }).error).toMatch(/Maximum size is 1 MB/);
+      // Said with a code and the limit, in plaintext bytes, for the client to word.
+      expect(await over.json()).toEqual({ error: 'file_too_large', message: 'File too large. Maximum size is 1 MB.', limit: cap });
       // Audio and video have their own, larger caps.
       expect((await presign(bodyOf(newId(), wrappedKey, 2 * cap, { kind: 'audio' }))).status).toBe(200);
       expect((await presign(bodyOf(newId(), wrappedKey, 2 * cap, { kind: 'video' }))).status).toBe(200);

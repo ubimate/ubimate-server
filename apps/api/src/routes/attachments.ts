@@ -102,10 +102,11 @@ attachmentsRouter.post('/presign', asyncRoute(async (req: Request, res: Response
   const current = currentKeyVersion(workspaceId);
   if (keyVersion !== current) return void res.status(409).json({ error: 'key_rotated', currentVersion: current });
 
-  const cap = maxPlaintextBytes(kind as AttachmentKind) + BLOB_OVERHEAD_BYTES;
-  if (size > cap) {
-    const limitMb = Math.round(maxPlaintextBytes(kind as AttachmentKind) / (1024 * 1024));
-    return void res.status(400).json({ error: `File too large. Maximum size is ${limitMb} MB.` });
+  const maxFile = maxPlaintextBytes(kind as AttachmentKind);
+  if (size > maxFile + BLOB_OVERHEAD_BYTES) {
+    // A code and the limit, so the client can say which file, how big it is and how big it may be.
+    const limitMb = Math.round(maxFile / (1024 * 1024));
+    return void res.status(400).json({ error: 'file_too_large', message: `File too large. Maximum size is ${limitMb} MB.`, limit: maxFile });
   }
 
   const now = Date.now();
