@@ -243,7 +243,7 @@ packages/
 
 ## Transparency & contributing
 
-`ubimate-server` is the self-hostable backend for [Ubimate](https://ubimate.com). We publish its source so that anyone deploying it can inspect exactly what they're running. It is source-available under the Elastic License 2.0, not open source: you may read it and run it for yourself, your family or your company at no cost, but not offer it to others as a hosted or managed service. This repository is a mirror of our internal production codebase — what you see here is what runs on Ubimate servers.
+`ubimate-server` is the self-hostable backend for [Ubimate](https://ubimate.com). We publish its source so that anyone deploying it can inspect exactly what they're running. It is source-available under the Elastic License 2.0, not open source: you may read it and run it for yourself, your family or your company at no cost, but not offer it to others as a hosted or managed service. This repository is a mirror of our internal production codebase — what you see here is what runs on Ubimate servers (apart from billing).
 
 Because changes flow from the internal codebase outward, **we do not accept pull requests**. Bug reports and feature requests are welcome — please [open an issue](https://github.com/ubimate/ubimate-server/issues).
 
