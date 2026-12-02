@@ -129,6 +129,8 @@ RUN pnpm --filter @ubimate/client build
 ARG VITE_API_URL=https://ubimate.app
 ARG VITE_HOCUSPOCUS_URL=wss://ubimate.app/yjs
 
+# draw.io is off unless built with --build-arg VITE_ENABLE_DRAWIO=1.
+ARG VITE_ENABLE_DRAWIO=
 RUN pnpm vendor:drawio
 RUN pnpm --filter web build
 
@@ -284,6 +286,8 @@ RUN pnpm --filter @ubimate/client build
 ARG VITE_API_URL=https://ubimate.app
 ARG VITE_HOCUSPOCUS_URL=wss://ubimate.app/yjs
 
+# draw.io is off unless built with --build-arg VITE_ENABLE_DRAWIO=1.
+ARG VITE_ENABLE_DRAWIO=
 RUN pnpm vendor:drawio
 RUN pnpm --filter web build
 
